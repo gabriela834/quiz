@@ -1,0 +1,59 @@
+videojuegos = {
+    "Minecraft": 9,
+    "Fortnite": 8,
+    "GTA V": 10
+}
+
+def add_game(nombre, puntuacion):
+    videojuegos[nombre] = puntuacion
+    print("Juego agregado o actualizado correctamente.")
+
+def top_n(n):
+
+    ordenados = sorted(videojuegos.items(),
+                       key=lambda x: x[1],
+                       reverse=True)
+
+    return ordenados[:n]
+
+while True:
+
+    print("\n===== RANKING DE VIDEOJUEGOS =====")
+    print("1. Lista de juegos")
+    print("2. Añadir/Actualizar juego")
+    print("3. Mostrar Top 3")
+    print("4. Salir")
+
+    opcion = input("Seleccione una opción: ")
+
+    if opcion == "1":
+
+        print("\n--- Lista de Juegos ---")
+
+        for juego, puntuacion in videojuegos.items():
+            print(juego, "->", puntuacion)
+
+    elif opcion == "2":
+
+        nombre = input("Ingrese el nombre del juego: ")
+        puntuacion = float(input("Ingrese la puntuación (0-10): "))
+
+        add_game(nombre, puntuacion)
+
+   
+    elif opcion == "3":
+
+        print("\n--- TOP 3 ---")
+
+        top3 = top_n(3)
+
+        for juego, puntuacion in top3:
+            print((juego, puntuacion))
+
+    elif opcion == "4":
+
+        print("Programa finalizado.")
+        break
+
+    else:
+        print("Opción inválida.")
